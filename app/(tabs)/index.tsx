@@ -1,98 +1,128 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, TextInput, Pressable, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function CadastroScreen() {
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [dataNascimento, setDataNascimento] = useState('');
+  const handleSalvar = () => {
+    Alert.alert('Sucesso', 'Registro salvo com sucesso!');
+  };
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView style={styles.container}>
+      
+      <Text style={styles.titulo}>Cadastro de usuário</Text>
+      
+      <View style={styles.card}>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Nome</Text>
+          <TextInput 
+            style={styles.input} 
+            placeholder="Digite seu nome" 
+            value={nome} 
+            onChangeText={setNome} 
+          />
+        </View>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>E-mail</Text>
+          <TextInput 
+            style={styles.input} 
+            placeholder="Digite seu e-mail" 
+            keyboardType="email-address"
+            value={email} 
+            onChangeText={setEmail} 
+          />
+        </View>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Telefone</Text>
+          <TextInput 
+            style={styles.input} 
+            placeholder="(00) 00000-0000" 
+            keyboardType="phone-pad"
+            value={telefone} 
+            onChangeText={setTelefone} 
+          />
+        </View>
+        <View style={styles.inputWrapper}>
+          <Text style={styles.label}>Data de nascimento</Text>
+          <TextInput 
+            style={styles.input} 
+            placeholder="DD/MM/AAAA" 
+            value={dataNascimento} 
+            onChangeText={setDataNascimento} 
+          />
+        </View>
+        <Pressable 
+          style={({ pressed }) => [
+            styles.botao,
+            { backgroundColor: pressed ? '#1f9900' : '#00d29a' } 
+          ]}
+          onPress={handleSalvar}
+        >
+          <Text style={styles.textoBotao}>Salvar</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+    alignItems: 'center', 
+  },
+  titulo: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginTop: 50,
+    marginBottom: 30,
+    color: '#333333',
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    width: '90%', 
+    padding: 20, 
+    borderRadius: 10,
+    borderWidth: 1, 
+    borderColor: '#dddddd',
     alignItems: 'center',
-    gap: 8,
+    
+    elevation: 5, 
+    shadowColor: '#000000', 
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  inputWrapper: {
+    width: '95%', 
+    marginBottom: 15,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  label: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#555555',
+    marginBottom: 5,
   },
+  input: {
+    borderWidth: 1,
+    borderColor: '#cccccc',
+    borderRadius: 5,
+    padding: 10,
+    fontSize: 16,
+    backgroundColor: '#fafafa',
+  },
+  botao: {
+    width: '95%', 
+    padding: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  textoBotao: {
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  }
 });
